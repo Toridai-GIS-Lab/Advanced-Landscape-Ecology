@@ -1,0 +1,6 @@
+{
+  "name": "cli-gis",
+  "build": { "dockerfile": "Dockerfile" },
+  "remoteUser": "gis",
+  "postCreateCommand": "gdal --version"
+}
