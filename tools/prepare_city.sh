@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # 国土数値情報「行政区域」の鳥取県 GeoJSON から市町村界を作る（講師用）
-# 使い方：bash tools/prepare_city.sh data/raw/N03-20240101_31.geojson data/raw/tottori_city.fgb
+# 使い方：bash tools/prepare_city.sh data/raw/N03-20260101_31.geojson data/raw/tottori_city.fgb
 set -euo pipefail
 
 SRC="$1"

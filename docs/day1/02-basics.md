@@ -55,19 +55,17 @@ gdal vector info --help     # info のオプション
 gdal vector info data/raw/tottori_city.fgb
 ```
 
-<!-- TODO(鳥取データ): 実際の出力に差し替え -->
 ```text
 Layer name: city
 Geometry: Multi Polygon
 Feature Count: 19
-Extent: (xxx.xxxxxx, xx.xxxxxx) - (xxx.xxxxxx, xx.xxxxxx)
+Extent: (133.135879, 35.057678) - (134.515408, 35.614585)
 Layer Coordinate Reference System:
   - name: JGD2024
   - ID: EPSG:6668
   ...
 city_code: String (0.0)
 city_name: String (0.0)
-mesh_count: Integer (0.0)
 ```
 
 出力は長いですが、見るところは決まっています。
@@ -77,7 +75,7 @@ mesh_count: Integer (0.0)
 | `Layer name` | レイヤ（データの入れ物）の名前 | `city` |
 | `Geometry` | 図形の種類（Point＝点 / LineString＝線 / Polygon＝面） | 面（Multi Polygon＝複数の面の組） |
 | `Feature Count` | **地物**（1つ1つの図形とその属性）の数 | 19（市町村が19） |
-| `Extent` | データの範囲（左下と右上の座標） | 経度 約133.1〜134.5、緯度 約35.0〜35.6 <!-- TODO(鳥取データ): 実際の出力に差し替え --> |
+| `Extent` | データの範囲（左下と右上の座標） | 経度 133.14〜134.52、緯度 35.06〜35.61 |
 | `ID: EPSG:....` | **座標参照系**（座標が何を表すか）の番号 | EPSG:6668（JGD2011 緯度経度） |
 | 最後の数行 | **属性**（表の列）の名前と型 | `city_name` は文字列（String） |
 
@@ -87,12 +85,11 @@ mesh_count: Integer (0.0)
 gdal vector info --limit 1 data/raw/tottori_city.fgb
 ```
 
-<!-- TODO(鳥取データ): 実際の出力に差し替え -->
 ```text
 OGRFeature(city):0
-  city_code (String) = 312xx
-  city_name (String) = （1件目の市町村名）
-  MULTIPOLYGON (((xxx.xxxxxx xx.xxxxxx, ...
+  city_code (String) = 31328
+  city_name (String) = 智頭町
+  MULTIPOLYGON (((134.381382776 35.248853054, ...
 ```
 
 最後の `MULTIPOLYGON (((...)))` が図形の座標です。経度・緯度の組がずらっと並んでいます。

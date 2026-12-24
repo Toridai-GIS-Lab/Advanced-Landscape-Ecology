@@ -6,11 +6,11 @@
 ## 1. 配布データを作る（講師）
 
 1. Zenodo（https://doi.org/10.5281/zenodo.24711556）から `lrs31.7z` を取得し、`lrs31.sqlite` を展開する
-2. 国土数値情報「行政区域」（N03-2024、鳥取県）を取得し、`data/raw/N03-20240101_31.geojson` に置く
+2. 国土数値情報「行政区域」（N03-2026、鳥取県）は `data/raw/N03-20260101_31.geojson` に配置済み。`tottori_city.fgb`（19市町村）も作成済み
 3. 実行する
 
     ```bash
-    bash tools/prepare_qjrb.sh /path/to/lrs31.sqlite data/raw/N03-20240101_31.geojson
+    bash tools/prepare_qjrb.sh /path/to/lrs31.sqlite data/raw/N03-20260101_31.geojson
     ```
 
 4. `gdal vector info data/raw/tottori_basin.fgb` で範囲（Extent）を確かめ、`scripts/00_get_dem.sh` の DEM の範囲（経度133.0〜134.7、緯度35.0〜35.7 を仮定）が足りるか確認する。北緯35度より南に流域がはみ出す場合は N34 のタイルを追加し、`scripts/run_all.sh` のタイル一覧も直す
@@ -21,11 +21,10 @@
 `grep -rn 'TODO(' docs scripts` で一覧が出る。主なもの：
 
 - `docs/data.md`：流域・河川・土地利用の地物数、属性の例（`basin_id`、`mesh_count`）、県外を含む地物の数
-- `docs/day1/02-basics.md`：`gdal vector info` の出力例（Extent、1件目の地物）
 - `data/raw/README.md`：地物数、県外の地物の扱い
 - `docs/index.md`：日程・時限・教室
 
-市町村数（19）は確定値として記入済み。
+市町村界（`tottori_city.fgb`）に関する値は記入済み。
 
 ## 3. 図・スクリーンショット
 

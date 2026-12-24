@@ -10,7 +10,7 @@
 | `tottori_basin.fgb` | 流域界 | （確認中） | `basin_id` `mesh_count` |
 | `tottori_river.fgb` | 河川（流域ごとの河川の線） | （確認中） | `river_id` `river_code` `basin_id` `downstream_id` |
 | `tottori_city.fgb` | 市町村界（国土数値情報「行政区域」） | 19 | `city_code` `city_name` |
-| `N03-20240101_31.geojson` | 国土数値情報「行政区域」（2024年1月1日時点、鳥取県） | （確認中） | `N03_004` `N03_005` `N03_007` |
+| `N03-20260101_31.geojson` | 国土数値情報「行政区域」（2026年1月1日時点、鳥取県） | 725 | `N03_004` `N03_005` `N03_007` |
 | `dem/dem_*.tif` | 標高（Copernicus DEM GLO-30、約30m） | — | — |
 
 - 形式：FlatGeobuf（`.fgb`）、座標参照系：JGD2011 緯度経度（EPSG:6668）
@@ -27,9 +27,9 @@
 
 - 土地利用・流域・河川の出典：岩崎亘典・稲生圭哉・上田紘司「日本全国河川流域・農業的土地利用データベース（QJRBデータセット）」 https://doi.org/10.5281/zenodo.24711556 （`lrs31.sqlite`、鳥取県）
   - 元データ：国土数値情報（土地利用細分メッシュ、流域メッシュ、河川）（国土交通省）
-- `tottori_city.fgb` の出典：国土数値情報「行政区域データ」（国土交通省） https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-N03-2024.html
+- `tottori_city.fgb` の出典：国土数値情報「行政区域データ」（国土交通省） https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-N03-2026.html
 - 加工者：岩崎亘典（講義用に必要な属性のみを抽出し、メッシュを結合、JGD2011 に変換、FlatGeobuf に変換）
-- 加工の手順：[`tools/prepare_qjrb.sh`](../../tools/prepare_qjrb.sh)。市町村界のみを再作成する場合は `bash tools/prepare_city.sh data/raw/N03-20240101_31.geojson data/raw/tottori_city.fgb` を実行する
+- 加工の手順：[`tools/prepare_qjrb.sh`](../../tools/prepare_qjrb.sh)。市町村界のみを再作成する場合は `bash tools/prepare_city.sh data/raw/N03-20260101_31.geojson data/raw/tottori_city.fgb` を実行する
 - 利用条件：国土数値情報の利用規約（**非商用**）に従います。**商用利用はできません。**
   利用・再配布する場合は、上記の出典と加工者を表示してください。
 - このフォルダのデータは、講義資料の文章（CC BY 4.0）やコード（The Unlicense）とは **別の利用条件** です。
