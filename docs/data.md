@@ -19,10 +19,10 @@ data/
 | ファイル | 内容 | 種類 | 地物数 |
 |----------|------|------|--------|
 | `data/raw/tottori_city.fgb` | 鳥取県の市町村 | ベクタ（ポリゴン） | 19 |
-| `data/raw/tottori_basin.fgb` | 流域界 | ベクタ（ポリゴン） | （確認中）<!-- TODO(鳥取データ) --> |
-| `data/raw/tottori_river.fgb` | 河川 | ベクタ（ライン） | （確認中）<!-- TODO(鳥取データ) --> |
-| `data/raw/tottori_landuse.fgb` | 土地利用（流域×市町村×土地利用の区分ごと） | ベクタ（ポリゴン） | （確認中）<!-- TODO(鳥取データ) --> |
-| `data/raw/dem/dem_*.tif` | 標高（約30m、2枚のタイル） | ラスタ | — |
+| `data/raw/tottori_basin.fgb` | 流域界 | ベクタ（ポリゴン） | 596 |
+| `data/raw/tottori_river.fgb` | 河川 | ベクタ（ライン） | 596 |
+| `data/raw/tottori_landuse.fgb` | 土地利用（流域×市町村×土地利用の区分ごと） | ベクタ（ポリゴン） | 3,929 |
+| `data/raw/dem/dem_*.tif` | 標高（約30m、3枚のタイル） | ラスタ | — |
 
 - ベクタはすべて **FlatGeobuf（.fgb）** 形式、座標参照系は **JGD2011 緯度経度（EPSG:6668）** です。
 - 各ファイルの属性（列）の説明は、リポジトリの [`data/raw/README.md`](https://github.com/Toridai-GIS-Lab/Advanced-Landscape-Ecology/blob/main/data/raw/README.md) にあります。
@@ -31,10 +31,10 @@ data/
 
 | 属性名 | 意味 | 例 |
 |--------|------|-----|
-| `basin_id` | 流域の番号（`tottori_basin.fgb` の `basin_id` と対応） | （確認中）<!-- TODO(鳥取データ) --> |
+| `basin_id` | 流域の番号（`tottori_basin.fgb` の `basin_id` と対応） | `32369` |
 | `city_code` / `city_name` | 市町村コード / 市町村名 | `31203` / `倉吉市` |
 | `lu_code` / `lu_name` | 土地利用の区分コード / 区分名 | `0100` / `田` |
-| `mesh_count` | 含まれる100mメッシュの数 | （確認中）<!-- TODO(鳥取データ) --> |
+| `mesh_count` | 含まれる100mメッシュの数 | `332` |
 
 土地利用の区分は、田・その他農用地・森林・荒地・建物用地・道路・鉄道・その他の用地・河川地及び湖沼・海水域・ゴルフ場 の11種類です。
 
@@ -48,8 +48,8 @@ data/
 
 この講義では、鳥取県分（`lrs31.sqlite`）から必要な属性だけを取り出し、FlatGeobuf に変換して配布しています。変換の手順は [`tools/prepare_qjrb.sh`](https://github.com/Toridai-GIS-Lab/Advanced-Landscape-Ecology/blob/main/tools/prepare_qjrb.sh) にすべて書いてあります。**配布データ自体も、手順を渡せる形で作っています。**
 
-!!! warning "土地利用・流域・河川には、鳥取県外も含まれることがあります"
-    流域は県境で切れないため、`tottori_landuse.fgb` などには、鳥取県の河川の流域に含まれる **隣県（岡山県・兵庫県・島根県など）の一部** が入ることがあります。<!-- TODO(鳥取データ) -->
+!!! warning "土地利用・流域・河川には、鳥取県外も含まれます"
+    流域は県境で切れないため、`tottori_landuse.fgb` などには、鳥取県の河川の流域に含まれる **島根県・岡山県・兵庫県・広島県の一部** も入っています（土地利用3,929地物のうち1,067地物、18市町村）。特に、中海・境水道に注ぐ斐伊川の流域を通じて、松江市・出雲市・安来市などが多く含まれます。
     鳥取県内だけを集計したいときは、市町村コードで絞り込みます：`--where "city_code LIKE '31%'"`（鳥取県の市町村コードは31で始まる）
 
 !!! note "市町村界について"
@@ -74,7 +74,7 @@ bash scripts/00_get_dem.sh
 このスクリプトは、クラウド上のタイルから **必要な範囲だけ** を切り出して `data/raw/dem/` に保存します（タイル全体はダウンロードしません）。中身は次のようなコマンドです。
 
 ```bash
-gdal raster clip --bbox 133.0,35.0002,133.9998,35.7 \
+gdal raster clip --bbox 133.0001,35.0002,133.9998,35.7 \
   /vsicurl/https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_N35_00_E133_00_DEM/Copernicus_DSM_COG_10_N35_00_E133_00_DEM.tif \
   data/raw/dem/dem_N35E133.tif
 ```

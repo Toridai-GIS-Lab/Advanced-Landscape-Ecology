@@ -122,7 +122,7 @@ ls data/raw/dem
 | `pwd` | `/workspaces/Advanced-Landscape-Ecology` |
 | `gdal --version` | `GDAL 3.13.3, ...` |
 | `gdal vector info --summary ...` | `1: city (Multi Polygon)` |
-| `ls data/raw/dem` | `dem_N35E133.tif` `dem_N35E134.tif` の2つ |
+| `ls data/raw/dem` | `dem_N35E132.tif` `dem_N35E133.tif` `dem_N35E134.tif` の3つ |
 
 4つとも期待どおりなら **準備完了** です。どれかが違うときは、授業の前に講師に連絡してください（環境の問題か、操作の問題かを、授業前に切り分けられます）。
 

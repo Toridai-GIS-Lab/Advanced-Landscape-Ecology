@@ -42,25 +42,24 @@ fig.tight_layout(rect=(0,0.06,1,0.95)); fig.savefig(OUT+"clip.png", dpi=110); pl
 
 # ---- merge ----
 fig, axs = plt.subplots(1, 2, figsize=(10, 4.2), gridspec_kw={"width_ratios":[1,1.2]})
-ax = axs[0]; ax.set_title("ラスタ：2枚のタイル → 1枚のモザイク", fontsize=11)
-cols = ["#9ecae1","#a1d99b"]; names = ["N35E133","N35E134"]
-pos = [(0,0),(1,0)]
-for (x,y),c,n in zip(pos,cols,names):
-    ax.add_patch(Rectangle((x*0.9, 0.4), 0.8, 0.8, fc=c, ec="k")); ax.text(x*0.9+0.4, 0.8, n, ha="center", va="center", fontsize=9)
-ax.annotate("", xy=(2.25,0.8), xytext=(1.8,0.8), arrowprops=dict(arrowstyle="-|>", lw=2, color="#555"))
-for (x,y),c in zip(pos,cols):
-    ax.add_patch(Rectangle((2.4+x*0.8, 0.4), 0.8, 0.8, fc=c, ec="none"))
-ax.add_patch(Rectangle((2.4, 0.4), 1.6, 0.8, fc="none", ec="k", lw=1.5)); ax.text(3.2, 0.2, "dem_mosaic", ha="center", fontsize=9)
-ax.set_xlim(-0.1, 4.1); ax.set_ylim(-0.3, 1.8); ax.set_aspect("equal"); ax.axis("off")
+ax = axs[0]; ax.set_title("ラスタ：3枚のタイル → 1枚のモザイク", fontsize=11)
+cols = ["#bcbddc","#9ecae1","#a1d99b"]; names = ["N35E132","N35E133","N35E134"]
+for i,(c,n) in enumerate(zip(cols,names)):
+    ax.add_patch(Rectangle((i*0.62, 0.5), 0.56, 0.56, fc=c, ec="k")); ax.text(i*0.62+0.28, 0.78, n, ha="center", va="center", fontsize=7)
+ax.annotate("", xy=(2.25,0.78), xytext=(1.9,0.78), arrowprops=dict(arrowstyle="-|>", lw=2, color="#555"))
+for i,c in enumerate(cols):
+    ax.add_patch(Rectangle((2.4+i*0.56, 0.5), 0.56, 0.56, fc=c, ec="none"))
+ax.add_patch(Rectangle((2.4, 0.5), 1.68, 0.56, fc="none", ec="k", lw=1.5)); ax.text(3.24, 0.3, "dem_mosaic", ha="center", fontsize=9)
+ax.set_xlim(-0.1, 4.2); ax.set_ylim(-0.3, 1.8); ax.set_aspect("equal"); ax.axis("off")
 ax = axs[1]; ax.set_title("ベクタ：米子市 ＋ 倉吉市 → 1つのファイル", fontsize=11)
 k, s = ld("lu_米子市"), ld("lu_倉吉市")
 P1,_ = polys(k); P2,_ = polys(s)
 ax.add_collection(PolyCollection(P1, facecolors="#fdae6b", edgecolors="none"))
 ax.add_collection(PolyCollection(P2, facecolors="#6baed6", edgecolors="none"))
 ax.autoscale(); ax.set_aspect("equal"); ax.axis("off")
-ax.text(0.02, 0.14, "■ lu_yonago.fgb（米子市）", color="#e6862f", transform=ax.transAxes, fontsize=9)
-ax.text(0.02, 0.08, "■ lu_kurayoshi.fgb（倉吉市）", color="#3a83c2", transform=ax.transAxes, fontsize=9)
-ax.text(0.02, 0.02, "→ lu_2cities.fgb にまとめる", transform=ax.transAxes, fontsize=9)
+fig.text(0.50, 0.20, "■ lu_yonago.fgb（米子市）", color="#e6862f", fontsize=9)
+fig.text(0.50, 0.15, "■ lu_kurayoshi.fgb（倉吉市）", color="#3a83c2", fontsize=9)
+fig.text(0.50, 0.10, "→ lu_2cities.fgb にまとめる", fontsize=9)
 fig.tight_layout(); fig.savefig(OUT+"merge.png", dpi=110); plt.close(fig)
 
 # ---- resampling ----

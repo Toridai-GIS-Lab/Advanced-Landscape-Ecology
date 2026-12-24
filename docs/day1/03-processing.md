@@ -194,7 +194,7 @@ gdal raster clip --like data/work/kurayoshi.fgb \
 ![マージのイメージ](../assets/fig/merge.png)
 
 ```bash
-# ラスタ：2枚の標高タイルを、仮想的に1枚にする（実体はテキスト。一瞬で終わる）
+# ラスタ：3枚の標高タイルを、仮想的に1枚にする（実体はテキスト。一瞬で終わる）
 gdal raster mosaic data/raw/dem/*.tif data/work/dem_mosaic.vrt
 
 # 実体のファイルにしたいときは、出力を .tif にする
