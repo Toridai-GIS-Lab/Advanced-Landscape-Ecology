@@ -70,7 +70,7 @@ gdal vector info --format json data/work/city_6673.fgb | jq '.layers[0].featureC
 | `.layers` | `"layers"` という名前の値 |
 | `.layers[0]` | その並びの **0番目**（最初の1つ。数え方は0から） |
 | `.layers[0].featureCount` | その中の `"featureCount"` の値 |
-| `.bands[0] \| {min: .minimum}` | `bands` の0番目から、`minimum` を取り出して `min` という名前で並べ直す |
+| <code>.bands[0] &#124; {min: .minimum}</code> | `bands` の0番目から、`minimum` を取り出して `min` という名前で並べ直す |
 | `-r` | 文字列を `"` なしで出力する（raw） |
 
 ```bash

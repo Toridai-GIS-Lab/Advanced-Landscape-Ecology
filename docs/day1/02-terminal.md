@@ -338,7 +338,7 @@ ls practice/weather/*-02.csv           # 2月だけ
 |------|------|-----|
 | `>` | ファイルに書き出す（上書き） | `ls practice > list.txt` |
 | `>>` | ファイルの末尾に追記する | `date >> list.txt` |
-| `\|` | 次のコマンドに渡す（パイプ） | `cat practice/stations.csv \| wc -l` |
+| <code>&#124;</code> | 次のコマンドに渡す（パイプ） | <code>cat practice/stations.csv &#124; wc -l</code> |
 
 ```bash
 # 岡山県の行だけ取り出す（grep：文字を含む行を探す）
