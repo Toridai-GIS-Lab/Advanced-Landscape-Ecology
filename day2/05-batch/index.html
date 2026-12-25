@@ -1,0 +1,1877 @@
+
+<!doctype html>
+<html lang="ja" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="鳥取大学 景観生態学特論（集中講義）「CLIによる空間データ処理の基礎とワークフロー設計」">
+      
+      
+        <meta name="author" content="岩崎亘典">
+      
+      
+        <link rel="canonical" href="https://toridai-gis-lab.github.io/Advanced-Landscape-Ecology/day2/05-batch/">
+      
+      
+        <link rel="prev" href="../../cheatsheet/">
+      
+      
+        <link rel="next" href="../06-reproducibility/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
+    
+    
+      
+        <title>5. コマンドの連結とバッチ処理 - 景観生態学特論</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="teal" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#5" class="md-skip">
+          コンテンツにスキップ
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="ヘッダー">
+    <a href="../.." title="景観生態学特論" class="md-header__button md-logo" aria-label="景観生態学特論" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            景観生態学特論
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              5. コマンドの連結とバッチ処理
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="default" data-md-color-primary="teal" data-md-color-accent="indigo"  aria-label="ダークモード"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="ダークモード" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m17.75 4.09-2.53 1.94.91 3.06-2.63-1.81-2.63 1.81.91-3.06-2.53-1.94L12.44 4l1.06-3 1.06 3zm3.5 6.91-1.64 1.25.59 1.98-1.7-1.17-1.7 1.17.59-1.98L15.75 11l2.06-.05L18.5 9l.69 1.95zm-2.28 4.95c.83-.08 1.72 1.1 1.19 1.85-.32.45-.66.87-1.08 1.27C15.17 23 8.84 23 4.94 19.07c-3.91-3.9-3.91-10.24 0-14.14.4-.4.82-.76 1.27-1.08.75-.53 1.93.36 1.85 1.19-.27 2.86.69 5.83 2.89 8.02a9.96 9.96 0 0 0 8.02 2.89m-1.64 2.02a12.08 12.08 0 0 1-7.8-3.47c-2.17-2.19-3.33-5-3.49-7.82-2.81 3.14-2.7 7.96.31 10.98 3.02 3.01 7.84 3.12 10.98.31"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="slate" data-md-color-primary="teal" data-md-color-accent="indigo"  aria-label="ライトモード"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="ライトモード" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3m0-7 2.39 3.42C13.65 5.15 12.84 5 12 5s-1.65.15-2.39.42zM3.34 7l4.16-.35A7.2 7.2 0 0 0 5.94 8.5c-.44.74-.69 1.5-.83 2.29zm.02 10 1.76-3.77a7.131 7.131 0 0 0 2.38 4.14zM20.65 7l-1.77 3.79a7.02 7.02 0 0 0-2.38-4.15zm-.01 10-4.14.36c.59-.51 1.12-1.14 1.54-1.86.42-.73.69-1.5.83-2.29zM12 22l-2.41-3.44c.74.27 1.55.44 2.41.44.82 0 1.63-.17 2.37-.44z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="検索" placeholder="検索" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="検索">
+        
+        <button type="reset" class="md-search__icon md-icon" title="クリア" aria-label="クリア" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            検索を初期化
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/Toridai-GIS-Lab/Advanced-Landscape-Ecology" title="リポジトリへ" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    GitHub
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="ナビゲーション" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="景観生態学特論" class="md-nav__button md-logo" aria-label="景観生態学特論" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    景観生態学特論
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/Toridai-GIS-Lab/Advanced-Landscape-Ecology" title="リポジトリへ" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    GitHub
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_1" >
+        
+          
+          <label class="md-nav__link" for="__nav_1" id="__nav_1_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    講義のねらい
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_1_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_1">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    講義のねらい
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    はじめに
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../process/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    過程が残る道具を使う
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    1日目 CLIによる空間データ処理の基礎
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    1日目 CLIによる空間データ処理の基礎
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../day1/01-orientation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    1. オリエンテーション
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../setup/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    2-1. 環境構築（Codespace）
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../day1/02-terminal/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    2-2. はじめてのターミナル
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../day1/02-terminal-answers/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    2-2. 練習問題の答え
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../gdal/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    2-3. GDAL とは
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../data/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    2-4. 配布データ
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../day1/02-basics/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    2-5. データを確かめる
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../day1/03-processing/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    3. ラスタ・ベクタ処理の基本
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../day1/03-shapefile/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    コラム：Shapefile を扱う
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../day1/04-exercise/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    4. ミニ演習
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../cheatsheet/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    コマンド早見表
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    2日目 ワークフロー設計と研究応用
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    2日目 ワークフロー設計と研究応用
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    5. コマンドの連結とバッチ処理
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    5. コマンドの連結とバッチ処理
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="目次">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      目次
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#51-20" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.1 パイプ処理（20分）
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="5.1 パイプ処理（20分）">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        シェルのパイプ |
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#json" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        JSON とは
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#jqjson" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        jq：JSON から必要な値だけ取り出す
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#sql" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        SQL で集計する
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#gdal" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        GDAL のパイプライン !
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#52-25" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.2 シェルスクリプトの基礎（25分）
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#53-20" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.3 繰り返し処理（20分）
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="5.3 繰り返し処理（20分）">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#for" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        for ループの形
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ファイルを1つずつ処理する
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        市町村ごとに処理する
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#54-25" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.4 複数データの一括処理（25分）
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="5.4 複数データの一括処理（25分）">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#1_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        方法1：ループで書く
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        方法2：専用のコマンドを使う
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../06-reproducibility/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    6. 再現可能なワークフローとは
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../07-project/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    7. 小規模プロジェクト演習
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../08-discussion/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    8. 研究接続ディスカッション
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../09-summary/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    9. まとめ
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="目次">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      目次
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#51-20" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.1 パイプ処理（20分）
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="5.1 パイプ処理（20分）">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        シェルのパイプ |
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#json" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        JSON とは
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#jqjson" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        jq：JSON から必要な値だけ取り出す
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#sql" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        SQL で集計する
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#gdal" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        GDAL のパイプライン !
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#52-25" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.2 シェルスクリプトの基礎（25分）
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#53-20" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.3 繰り返し処理（20分）
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="5.3 繰り返し処理（20分）">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#for" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        for ループの形
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ファイルを1つずつ処理する
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        市町村ごとに処理する
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#54-25" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.4 複数データの一括処理（25分）
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="5.4 複数データの一括処理（25分）">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#1_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        方法1：ループで書く
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        方法2：専用のコマンドを使う
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+  
+  
+
+
+<h1 id="5">5. コマンドの連結とバッチ処理<a class="headerlink" href="#5" title="Permanent link">&para;</a></h1>
+<p><strong>形式：ハンズオン（約90分）</strong></p>
+<p>1日目は、コマンドを1つずつ実行しました。2日目は、コマンドを <strong>つなげる</strong>・<strong>繰り返す</strong>・<strong>ファイルに書いてまとめて実行する</strong> ことを学びます。</p>
+<div class="admonition note">
+<p class="admonition-title">準備</p>
+<p>この時間は、2日目用のスクリプトで作るファイルを使います。最初に次を実行しておいてください。</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>bash<span class="w"> </span>scripts/01_prepare.sh
+</code></pre></div>
+<p>市町村・流域・土地利用を平面直角座標系に変換し、標高タイルを結合したものが <code>data/work/</code> にできます（中身は 5.2 で説明します）。</p>
+</div>
+<h2 id="51-20">5.1 パイプ処理（20分）<a class="headerlink" href="#51-20" title="Permanent link">&para;</a></h2>
+<h3 id="_1">シェルのパイプ <code>|</code><a class="headerlink" href="#_1" title="Permanent link">&para;</a></h3>
+<p><a href="../../day1/02-terminal/">2-2</a> で学んだように、<code>|</code> は左のコマンドの出力を右のコマンドの入力に渡します。
+GIS データでも同じように使えます。そのために、まず <strong>JSON</strong> と <strong>jq</strong> を知っておきましょう。</p>
+<h3 id="json">JSON とは<a class="headerlink" href="#json" title="Permanent link">&para;</a></h3>
+<p><code>gdal ... info</code> に <code>--format json</code> を付けると、結果が <strong>JSON</strong>（ジェイソン）という形式で出てきます。</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>gdal<span class="w"> </span>vector<span class="w"> </span>info<span class="w"> </span>--format<span class="w"> </span>json<span class="w"> </span>data/work/city_6673.fgb<span class="w"> </span><span class="p">|</span><span class="w"> </span>head<span class="w"> </span>-20
+</code></pre></div>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="p">{</span>
+<a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a><span class="w">  </span><span class="nt">"description"</span><span class="p">:</span><span class="s2">"data/work/city_6673.fgb"</span><span class="p">,</span>
+<a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a><span class="w">  </span><span class="nt">"driverShortName"</span><span class="p">:</span><span class="s2">"FlatGeobuf"</span><span class="p">,</span>
+<a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a><span class="w">  </span><span class="nt">"layers"</span><span class="p">:[</span>
+<a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a><span class="w">    </span><span class="p">{</span>
+<a id="__codelineno-2-6" name="__codelineno-2-6" href="#__codelineno-2-6"></a><span class="w">      </span><span class="nt">"name"</span><span class="p">:</span><span class="s2">"city"</span><span class="p">,</span>
+<a id="__codelineno-2-7" name="__codelineno-2-7" href="#__codelineno-2-7"></a><span class="w">      </span><span class="nt">"featureCount"</span><span class="p">:</span><span class="mi">19</span><span class="p">,</span>
+<a id="__codelineno-2-8" name="__codelineno-2-8" href="#__codelineno-2-8"></a><span class="w">      </span><span class="err">...</span>
+</code></pre></div>
+<p>JSON は、<strong>「名前: 値」の組</strong> を <code>{ }</code> で、<strong>並び（リスト）</strong> を <code>[ ]</code> で表す書き方です。人にもコンピュータにも読みやすく、Web の世界で広く使われています。</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>{                         ← ひとまとまりの始まり
+<a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a>  "layers": [             ← "layers" という名前の並び（リスト）
+<a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a>    {
+<a id="__codelineno-3-4" name="__codelineno-3-4" href="#__codelineno-3-4"></a>      "name": "city",     ← "name" の値は "city"
+<a id="__codelineno-3-5" name="__codelineno-3-5" href="#__codelineno-3-5"></a>      "featureCount": 19  ← "featureCount" の値は 19
+<a id="__codelineno-3-6" name="__codelineno-3-6" href="#__codelineno-3-6"></a>    }
+<a id="__codelineno-3-7" name="__codelineno-3-7" href="#__codelineno-3-7"></a>  ]
+<a id="__codelineno-3-8" name="__codelineno-3-8" href="#__codelineno-3-8"></a>}
+</code></pre></div>
+<h3 id="jqjson">jq：JSON から必要な値だけ取り出す<a class="headerlink" href="#jqjson" title="Permanent link">&para;</a></h3>
+<p><strong>jq</strong>（ジェイキュー）は、JSON から必要な部分だけを取り出すコマンドです。取り出したい場所を、<strong>住所のように</strong> 書きます。</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="c1"># 市町村数</span>
+<a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a>gdal<span class="w"> </span>vector<span class="w"> </span>info<span class="w"> </span>--format<span class="w"> </span>json<span class="w"> </span>data/work/city_6673.fgb<span class="w"> </span><span class="p">|</span><span class="w"> </span>jq<span class="w"> </span><span class="s1">'.layers[0].featureCount'</span>
+</code></pre></div>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a>19
+</code></pre></div>
+<table>
+<thead>
+<tr>
+<th>jq の書き方</th>
+<th>意味</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>.layers</code></td>
+<td><code>"layers"</code> という名前の値</td>
+</tr>
+<tr>
+<td><code>.layers[0]</code></td>
+<td>その並びの <strong>0番目</strong>（最初の1つ。数え方は0から）</td>
+</tr>
+<tr>
+<td><code>.layers[0].featureCount</code></td>
+<td>その中の <code>"featureCount"</code> の値</td>
+</tr>
+<tr>
+<td><code>.bands[0] &#124; {min: .minimum}</code></td>
+<td><code>bands</code> の0番目から、<code>minimum</code> を取り出して <code>min</code> という名前で並べ直す</td>
+</tr>
+<tr>
+<td><code>-r</code></td>
+<td>文字列を <code>"</code> なしで出力する（raw）</td>
+</tr>
+</tbody>
+</table>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a><span class="c1"># 倉吉市の標高の統計値だけを取り出す</span>
+<a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a>gdal<span class="w"> </span>raster<span class="w"> </span>clip<span class="w"> </span>--overwrite<span class="w"> </span>--like<span class="w"> </span>data/work/city_6673.fgb<span class="w"> </span>--like-where<span class="w"> </span><span class="s2">"city_name = '倉吉市'"</span><span class="w"> </span><span class="se">\</span>
+<a id="__codelineno-6-3" name="__codelineno-6-3" href="#__codelineno-6-3"></a><span class="w">  </span>data/work/dem_6673.tif<span class="w"> </span>data/work/dem_kurayoshi.tif
+<a id="__codelineno-6-4" name="__codelineno-6-4" href="#__codelineno-6-4"></a>gdal<span class="w"> </span>raster<span class="w"> </span>info<span class="w"> </span>--stats<span class="w"> </span>--format<span class="w"> </span>json<span class="w"> </span>data/work/dem_kurayoshi.tif<span class="w"> </span><span class="se">\</span>
+<a id="__codelineno-6-5" name="__codelineno-6-5" href="#__codelineno-6-5"></a><span class="w">  </span><span class="p">|</span><span class="w"> </span>jq<span class="w"> </span><span class="s1">'.bands[0] | {min: .minimum, max: .maximum, mean: .mean}'</span>
+</code></pre></div>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a><span class="p">{</span>
+<a id="__codelineno-7-2" name="__codelineno-7-2" href="#__codelineno-7-2"></a><span class="w">  </span><span class="nt">"min"</span><span class="p">:</span><span class="w"> </span><span class="err">...</span><span class="p">,</span>
+<a id="__codelineno-7-3" name="__codelineno-7-3" href="#__codelineno-7-3"></a><span class="w">  </span><span class="nt">"max"</span><span class="p">:</span><span class="w"> </span><span class="err">...</span><span class="p">,</span>
+<a id="__codelineno-7-4" name="__codelineno-7-4" href="#__codelineno-7-4"></a><span class="w">  </span><span class="nt">"mean"</span><span class="p">:</span><span class="w"> </span><span class="err">...</span>
+<a id="__codelineno-7-5" name="__codelineno-7-5" href="#__codelineno-7-5"></a><span class="p">}</span>
+</code></pre></div>
+<h3 id="sql">SQL で集計する<a class="headerlink" href="#sql" title="Permanent link">&para;</a></h3>
+<p><code>--sql</code> を使うと、属性表に <strong>SQL</strong>（データベースへの問い合わせ言語）で質問できます。</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a><span class="c1"># 倉吉市の土地利用ごとの面積 [ha]</span>
+<a id="__codelineno-8-2" name="__codelineno-8-2" href="#__codelineno-8-2"></a>gdal<span class="w"> </span>vector<span class="w"> </span>info<span class="w"> </span>--features<span class="w"> </span>--dialect<span class="w"> </span>SQLite<span class="w"> </span><span class="se">\</span>
+<a id="__codelineno-8-3" name="__codelineno-8-3" href="#__codelineno-8-3"></a><span class="w">  </span>--sql<span class="w"> </span><span class="s2">"SELECT lu_name, SUM(ST_Area(geometry))/10000 AS area_ha</span>
+<a id="__codelineno-8-4" name="__codelineno-8-4" href="#__codelineno-8-4"></a><span class="s2">         FROM landuse WHERE city_name = '倉吉市'</span>
+<a id="__codelineno-8-5" name="__codelineno-8-5" href="#__codelineno-8-5"></a><span class="s2">         GROUP BY lu_name ORDER BY area_ha DESC"</span><span class="w"> </span><span class="se">\</span>
+<a id="__codelineno-8-6" name="__codelineno-8-6" href="#__codelineno-8-6"></a><span class="w">  </span>data/work/landuse_6673.fgb
+</code></pre></div>
+<table>
+<thead>
+<tr>
+<th>SQL の部分</th>
+<th>意味</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>SELECT lu_name, ...</code></td>
+<td>取り出す列：土地利用名と、面積の合計</td>
+</tr>
+<tr>
+<td><code>ST_Area(geometry)</code></td>
+<td>図形の面積（単位は座標参照系の単位。ここでは m²）</td>
+</tr>
+<tr>
+<td><code>SUM(...)/10000 AS area_ha</code></td>
+<td>合計して ha に直し、<code>area_ha</code> という名前を付ける</td>
+</tr>
+<tr>
+<td><code>FROM landuse</code></td>
+<td>どのレイヤから（レイヤ名は <code>gdal vector info</code> の <code>Layer name</code>）</td>
+</tr>
+<tr>
+<td><code>WHERE city_name = '倉吉市'</code></td>
+<td>条件</td>
+</tr>
+<tr>
+<td><code>GROUP BY lu_name</code></td>
+<td>土地利用名ごとにまとめる</td>
+</tr>
+<tr>
+<td><code>ORDER BY area_ha DESC</code></td>
+<td>面積の大きい順に並べる</td>
+</tr>
+</tbody>
+</table>
+<p>結果を CSV ファイルに保存するときは、<code>gdal vector sql</code> を使います。</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a>mkdir<span class="w"> </span>-p<span class="w"> </span>data/output
+<a id="__codelineno-9-2" name="__codelineno-9-2" href="#__codelineno-9-2"></a>gdal<span class="w"> </span>vector<span class="w"> </span>sql<span class="w"> </span>--dialect<span class="w"> </span>SQLite<span class="w"> </span><span class="se">\</span>
+<a id="__codelineno-9-3" name="__codelineno-9-3" href="#__codelineno-9-3"></a><span class="w">  </span>--sql<span class="w"> </span><span class="s2">"SELECT lu_name, SUM(ST_Area(geometry))/10000 AS area_ha</span>
+<a id="__codelineno-9-4" name="__codelineno-9-4" href="#__codelineno-9-4"></a><span class="s2">         FROM landuse WHERE city_name = '倉吉市'</span>
+<a id="__codelineno-9-5" name="__codelineno-9-5" href="#__codelineno-9-5"></a><span class="s2">         GROUP BY lu_name ORDER BY area_ha DESC"</span><span class="w"> </span><span class="se">\</span>
+<a id="__codelineno-9-6" name="__codelineno-9-6" href="#__codelineno-9-6"></a><span class="w">  </span>data/work/landuse_6673.fgb<span class="w"> </span>data/output/landuse_kurayoshi.csv
+<a id="__codelineno-9-7" name="__codelineno-9-7" href="#__codelineno-9-7"></a>cat<span class="w"> </span>data/output/landuse_kurayoshi.csv
+</code></pre></div>
+<h3 id="gdal">GDAL のパイプライン <code>!</code><a class="headerlink" href="#gdal" title="Permanent link">&para;</a></h3>
+<p>GDAL の処理同士は、<code>pipeline</code> を使って <code>!</code> でつなげられます。</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a>gdal<span class="w"> </span>raster<span class="w"> </span>pipeline<span class="w"> </span><span class="se">\</span>
+<a id="__codelineno-10-2" name="__codelineno-10-2" href="#__codelineno-10-2"></a><span class="w">  </span><span class="nb">read</span><span class="w"> </span>data/work/dem_mosaic.vrt<span class="w"> </span>!<span class="w"> </span><span class="se">\</span>
+<a id="__codelineno-10-3" name="__codelineno-10-3" href="#__codelineno-10-3"></a><span class="w">  </span>reproject<span class="w"> </span>-d<span class="w"> </span>EPSG:6673<span class="w"> </span>-r<span class="w"> </span>bilinear<span class="w"> </span>--resolution<span class="w"> </span><span class="m">30</span>,30<span class="w"> </span>!<span class="w"> </span><span class="se">\</span>
+<a id="__codelineno-10-4" name="__codelineno-10-4" href="#__codelineno-10-4"></a><span class="w">  </span>clip<span class="w"> </span>--like<span class="w"> </span>data/work/city_6673.fgb<span class="w"> </span>--like-where<span class="w"> </span><span class="s2">"city_name = '倉吉市'"</span><span class="w"> </span>!<span class="w"> </span><span class="se">\</span>
+<a id="__codelineno-10-5" name="__codelineno-10-5" href="#__codelineno-10-5"></a><span class="w">  </span>write<span class="w"> </span>--overwrite<span class="w"> </span>--of<span class="w"> </span>COG<span class="w"> </span>data/output/dem_kurayoshi.tif
+</code></pre></div>
+<pre class="mermaid"><code>flowchart LR
+  R["read&lt;br&gt;読む"] --&gt; P["reproject&lt;br&gt;座標変換"] --&gt; C["clip&lt;br&gt;切り抜き"] --&gt; W["write&lt;br&gt;書き出す"]</code></pre>
+<p>1つ1つ別々に実行すると、<code>reproject</code> の結果をいったんファイルに書き出し、それを <code>clip</code> で読み直す必要があります。<strong>パイプラインでは、途中の結果をファイルにせず、そのまま次の処理に渡します</strong>（中間ファイルが要らない）。</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a>gdal<span class="w"> </span>vector<span class="w"> </span>pipeline<span class="w"> </span><span class="se">\</span>
+<a id="__codelineno-11-2" name="__codelineno-11-2" href="#__codelineno-11-2"></a><span class="w">  </span><span class="nb">read</span><span class="w"> </span>data/raw/tottori_landuse.fgb<span class="w"> </span>!<span class="w"> </span><span class="se">\</span>
+<a id="__codelineno-11-3" name="__codelineno-11-3" href="#__codelineno-11-3"></a><span class="w">  </span>filter<span class="w"> </span>--where<span class="w"> </span><span class="s2">"city_name = '米子市'"</span><span class="w"> </span>!<span class="w"> </span><span class="se">\</span>
+<a id="__codelineno-11-4" name="__codelineno-11-4" href="#__codelineno-11-4"></a><span class="w">  </span>reproject<span class="w"> </span>-d<span class="w"> </span>EPSG:6673<span class="w"> </span>!<span class="w"> </span><span class="se">\</span>
+<a id="__codelineno-11-5" name="__codelineno-11-5" href="#__codelineno-11-5"></a><span class="w">  </span>write<span class="w"> </span>--overwrite<span class="w"> </span>data/work/landuse_yonago.fgb
+</code></pre></div>
+<div class="admonition question">
+<p class="admonition-title">考えてみよう</p>
+<p><code>|</code> と <code>!</code> は何が違うでしょうか？</p>
+<details class="note">
+<summary>答え</summary>
+<ul>
+<li><code>|</code>：<strong>シェル</strong> が、コマンドの出力（文字）を次のコマンドに渡す。どんなコマンドどうしでもつなげる</li>
+<li><code>!</code>：<strong>GDAL</strong> が、データ（図形や画素）を次の処理に渡す。GDAL の処理どうしだけをつなげる</li>
+</ul>
+</details>
+</div>
+<h2 id="52-25">5.2 シェルスクリプトの基礎（25分）<a class="headerlink" href="#52-25" title="Permanent link">&para;</a></h2>
+<p>1日目の <code>history</code> や <code>exercise_cli.sh</code> のように、<strong>コマンドを順番どおりにファイルに書いたもの</strong> をシェルスクリプトと呼びます。準備で実行した <code>scripts/01_prepare.sh</code> の中身を見てみましょう。</p>
+<div class="highlight"><span class="filename">scripts/01_prepare.sh</span><pre><span></span><code><a id="__codelineno-12-1" name="__codelineno-12-1" href="#__codelineno-12-1"></a><span class="ch">#!/usr/bin/env bash</span>
+<a id="__codelineno-12-2" name="__codelineno-12-2" href="#__codelineno-12-2"></a><span class="c1"># 元データ（data/raw）を、解析用の座標系にそろえる</span>
+<a id="__codelineno-12-3" name="__codelineno-12-3" href="#__codelineno-12-3"></a><span class="nb">set</span><span class="w"> </span>-euo<span class="w"> </span>pipefail
+<a id="__codelineno-12-4" name="__codelineno-12-4" href="#__codelineno-12-4"></a>
+<a id="__codelineno-12-5" name="__codelineno-12-5" href="#__codelineno-12-5"></a><span class="nv">RAW</span><span class="o">=</span>data/raw
+<a id="__codelineno-12-6" name="__codelineno-12-6" href="#__codelineno-12-6"></a><span class="nv">WORK</span><span class="o">=</span>data/work
+<a id="__codelineno-12-7" name="__codelineno-12-7" href="#__codelineno-12-7"></a><span class="nv">CRS</span><span class="o">=</span>EPSG:6673<span class="w">      </span><span class="c1"># 平面直角座標系 第V系（鳥取県・岡山県など）</span>
+<a id="__codelineno-12-8" name="__codelineno-12-8" href="#__codelineno-12-8"></a><span class="nv">RES</span><span class="o">=</span><span class="m">30</span>,30<span class="w">          </span><span class="c1"># 出力解像度 [m]</span>
+<a id="__codelineno-12-9" name="__codelineno-12-9" href="#__codelineno-12-9"></a>
+<a id="__codelineno-12-10" name="__codelineno-12-10" href="#__codelineno-12-10"></a>mkdir<span class="w"> </span>-p<span class="w"> </span><span class="s2">"</span><span class="nv">$WORK</span><span class="s2">"</span>
+<a id="__codelineno-12-11" name="__codelineno-12-11" href="#__codelineno-12-11"></a>
+<a id="__codelineno-12-12" name="__codelineno-12-12" href="#__codelineno-12-12"></a><span class="c1"># 1. 市町村・流域・土地利用を平面直角座標系へ</span>
+<a id="__codelineno-12-13" name="__codelineno-12-13" href="#__codelineno-12-13"></a><span class="k">for</span><span class="w"> </span>name<span class="w"> </span><span class="k">in</span><span class="w"> </span>city<span class="w"> </span>basin<span class="w"> </span>landuse<span class="p">;</span><span class="w"> </span><span class="k">do</span>
+<a id="__codelineno-12-14" name="__codelineno-12-14" href="#__codelineno-12-14"></a><span class="w">  </span>gdal<span class="w"> </span>vector<span class="w"> </span>reproject<span class="w"> </span>--overwrite<span class="w"> </span>-d<span class="w"> </span><span class="s2">"</span><span class="nv">$CRS</span><span class="s2">"</span><span class="w"> </span><span class="se">\</span>
+<a id="__codelineno-12-15" name="__codelineno-12-15" href="#__codelineno-12-15"></a><span class="w">    </span><span class="s2">"</span><span class="nv">$RAW</span><span class="s2">/tottori_</span><span class="si">${</span><span class="nv">name</span><span class="si">}</span><span class="s2">.fgb"</span><span class="w"> </span><span class="s2">"</span><span class="nv">$WORK</span><span class="s2">/</span><span class="si">${</span><span class="nv">name</span><span class="si">}</span><span class="s2">_6673.fgb"</span>
+<a id="__codelineno-12-16" name="__codelineno-12-16" href="#__codelineno-12-16"></a><span class="k">done</span>
+<a id="__codelineno-12-17" name="__codelineno-12-17" href="#__codelineno-12-17"></a>
+<a id="__codelineno-12-18" name="__codelineno-12-18" href="#__codelineno-12-18"></a><span class="c1"># 2. DEMタイルを結合（VRT）して座標変換</span>
+<a id="__codelineno-12-19" name="__codelineno-12-19" href="#__codelineno-12-19"></a>gdal<span class="w"> </span>raster<span class="w"> </span>mosaic<span class="w"> </span>--overwrite<span class="w"> </span><span class="s2">"</span><span class="nv">$RAW</span><span class="s2">"</span>/dem/*.tif<span class="w"> </span><span class="s2">"</span><span class="nv">$WORK</span><span class="s2">/dem_mosaic.vrt"</span>
+<a id="__codelineno-12-20" name="__codelineno-12-20" href="#__codelineno-12-20"></a>gdal<span class="w"> </span>raster<span class="w"> </span>reproject<span class="w"> </span>--overwrite<span class="w"> </span>-d<span class="w"> </span><span class="s2">"</span><span class="nv">$CRS</span><span class="s2">"</span><span class="w"> </span>-r<span class="w"> </span>bilinear<span class="w"> </span>--resolution<span class="w"> </span><span class="s2">"</span><span class="nv">$RES</span><span class="s2">"</span><span class="w"> </span><span class="se">\</span>
+<a id="__codelineno-12-21" name="__codelineno-12-21" href="#__codelineno-12-21"></a><span class="w">  </span><span class="s2">"</span><span class="nv">$WORK</span><span class="s2">/dem_mosaic.vrt"</span><span class="w"> </span><span class="s2">"</span><span class="nv">$WORK</span><span class="s2">/dem_6673.tif"</span>
+<a id="__codelineno-12-22" name="__codelineno-12-22" href="#__codelineno-12-22"></a>
+<a id="__codelineno-12-23" name="__codelineno-12-23" href="#__codelineno-12-23"></a><span class="nb">echo</span><span class="w"> </span><span class="s2">"done: </span><span class="k">$(</span>date<span class="w"> </span><span class="s1">'+%F %T'</span><span class="k">)</span><span class="s2">"</span>
+</code></pre></div>
+<table>
+<thead>
+<tr>
+<th>書き方</th>
+<th>意味</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>#!/usr/bin/env bash</code></td>
+<td>「このファイルは bash で実行する」という宣言（1行目に書く）</td>
+</tr>
+<tr>
+<td><code>set -euo pipefail</code></td>
+<td>途中でエラーが起きたら、そこで止まる</td>
+</tr>
+<tr>
+<td><code>CRS=EPSG:6673</code></td>
+<td><strong>変数</strong> を作る（<code>=</code> の前後にスペースを入れない）</td>
+</tr>
+<tr>
+<td><code>"$CRS"</code></td>
+<td>変数の中身を使う（<code>"</code> で囲むのが安全）</td>
+</tr>
+<tr>
+<td><code>for name in city basin landuse; do … done</code></td>
+<td>繰り返し（5.3 で説明）</td>
+</tr>
+</tbody>
+</table>
+<p>実行するときは、<code>bash</code> の後ろにファイル名を書きます。</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-13-1" name="__codelineno-13-1" href="#__codelineno-13-1"></a>bash<span class="w"> </span>scripts/01_prepare.sh
+</code></pre></div>
+<div class="admonition tip">
+<p class="admonition-title">スクリプトを書くときの3原則</p>
+<ol>
+<li><strong>パスと定数は冒頭に変数で書く</strong>（座標参照系を変えたくなったら1か所直すだけ）</li>
+<li><strong><code>set -euo pipefail</code> を書く</strong>（途中で失敗したのに最後まで進むのを防ぐ）</li>
+<li><strong><code>--overwrite</code> を付ける</strong>（何度実行しても同じ結果になるように）</li>
+</ol>
+</div>
+<h2 id="53-20">5.3 繰り返し処理（20分）<a class="headerlink" href="#53-20" title="Permanent link">&para;</a></h2>
+<p>同じ処理を、ファイルや市町村を変えながら何度も行うときは、<strong>for ループ</strong> を使います。</p>
+<h3 id="for">for ループの形<a class="headerlink" href="#for" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-14-1" name="__codelineno-14-1" href="#__codelineno-14-1"></a><span class="k">for</span><span class="w"> </span>変数<span class="w"> </span><span class="k">in</span><span class="w"> </span>値1<span class="w"> </span>値2<span class="w"> </span>値3<span class="p">;</span><span class="w"> </span><span class="k">do</span>
+<a id="__codelineno-14-2" name="__codelineno-14-2" href="#__codelineno-14-2"></a><span class="w">  </span>変数を使った処理
+<a id="__codelineno-14-3" name="__codelineno-14-3" href="#__codelineno-14-3"></a><span class="k">done</span>
+</code></pre></div>
+<ul>
+<li><code>for 変数 in …</code>：<code>in</code> の後ろに並べた値を、1つずつ <strong>変数</strong> に入れて</li>
+<li><code>do</code> 〜 <code>done</code>：その間の処理を繰り返す</li>
+</ul>
+<pre class="mermaid"><code>flowchart LR
+  S([開始]) --&gt; A["name=city&lt;br&gt;処理"] --&gt; B["name=basin&lt;br&gt;処理"] --&gt; C["name=landuse&lt;br&gt;処理"] --&gt; E([終了])</code></pre>
+<p>まず、何が起きているかを <code>echo</code> で確かめてみましょう。</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-15-1" name="__codelineno-15-1" href="#__codelineno-15-1"></a><span class="k">for</span><span class="w"> </span>name<span class="w"> </span><span class="k">in</span><span class="w"> </span>city<span class="w"> </span>basin<span class="w"> </span>landuse<span class="p">;</span><span class="w"> </span><span class="k">do</span>
+<a id="__codelineno-15-2" name="__codelineno-15-2" href="#__codelineno-15-2"></a><span class="w">  </span><span class="nb">echo</span><span class="w"> </span><span class="s2">"今は </span><span class="nv">$name</span><span class="s2"> を処理しています"</span>
+<a id="__codelineno-15-3" name="__codelineno-15-3" href="#__codelineno-15-3"></a><span class="k">done</span>
+</code></pre></div>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-16-1" name="__codelineno-16-1" href="#__codelineno-16-1"></a>今は city を処理しています
+<a id="__codelineno-16-2" name="__codelineno-16-2" href="#__codelineno-16-2"></a>今は basin を処理しています
+<a id="__codelineno-16-3" name="__codelineno-16-3" href="#__codelineno-16-3"></a>今は landuse を処理しています
+</code></pre></div>
+<div class="admonition tip">
+<p class="admonition-title">複数行のコマンドの打ち方</p>
+<p><code>for</code> から <code>done</code> までの数行は、<strong>まとめてコピーして、ターミナルに貼り付けて</strong> <code>Enter</code> を押せば実行できます。
+手で打つ場合は、1行目を打って <code>Enter</code> を押すとプロンプトが <code>&gt;</code> に変わり、続きの入力を待ちます。<code>done</code> まで打って <code>Enter</code> を押すと実行されます。</p>
+</div>
+<h3 id="1">ファイルを1つずつ処理する<a class="headerlink" href="#1" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-17-1" name="__codelineno-17-1" href="#__codelineno-17-1"></a><span class="c1"># すべての標高タイルを COG に変換</span>
+<a id="__codelineno-17-2" name="__codelineno-17-2" href="#__codelineno-17-2"></a>mkdir<span class="w"> </span>-p<span class="w"> </span>data/work/cog
+<a id="__codelineno-17-3" name="__codelineno-17-3" href="#__codelineno-17-3"></a><span class="k">for</span><span class="w"> </span>f<span class="w"> </span><span class="k">in</span><span class="w"> </span>data/raw/dem/*.tif<span class="p">;</span><span class="w"> </span><span class="k">do</span>
+<a id="__codelineno-17-4" name="__codelineno-17-4" href="#__codelineno-17-4"></a><span class="w">  </span><span class="nv">name</span><span class="o">=</span><span class="k">$(</span>basename<span class="w"> </span><span class="s2">"</span><span class="nv">$f</span><span class="s2">"</span><span class="w"> </span>.tif<span class="k">)</span>
+<a id="__codelineno-17-5" name="__codelineno-17-5" href="#__codelineno-17-5"></a><span class="w">  </span>gdal<span class="w"> </span>raster<span class="w"> </span>convert<span class="w"> </span>--quiet<span class="w"> </span>--overwrite<span class="w"> </span>--of<span class="w"> </span>COG<span class="w"> </span><span class="s2">"</span><span class="nv">$f</span><span class="s2">"</span><span class="w"> </span><span class="s2">"data/work/cog/</span><span class="si">${</span><span class="nv">name</span><span class="si">}</span><span class="s2">.tif"</span>
+<a id="__codelineno-17-6" name="__codelineno-17-6" href="#__codelineno-17-6"></a><span class="k">done</span>
+<a id="__codelineno-17-7" name="__codelineno-17-7" href="#__codelineno-17-7"></a>ls<span class="w"> </span>data/work/cog
+</code></pre></div>
+<table>
+<thead>
+<tr>
+<th>書き方</th>
+<th>意味</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>for f in data/raw/dem/*.tif</code></td>
+<td><code>.tif</code> ファイルを1つずつ <code>f</code> に入れる</td>
+</tr>
+<tr>
+<td><code>$(コマンド)</code></td>
+<td>コマンドの <strong>結果</strong> を、その場に埋め込む</td>
+</tr>
+<tr>
+<td><code>basename "$f" .tif</code></td>
+<td>パスからファイル名だけを取り出し、<code>.tif</code> を取る（<code>data/raw/dem/dem_N35E133.tif</code> → <code>dem_N35E133</code>）</td>
+</tr>
+<tr>
+<td><code>${name}</code></td>
+<td>変数 <code>name</code> の中身（後ろに文字が続くときは <code>{ }</code> で囲む）</td>
+</tr>
+</tbody>
+</table>
+<h3 id="_2">市町村ごとに処理する<a class="headerlink" href="#_2" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-18-1" name="__codelineno-18-1" href="#__codelineno-18-1"></a><span class="c1"># 市町村ごとに標高を切り出す</span>
+<a id="__codelineno-18-2" name="__codelineno-18-2" href="#__codelineno-18-2"></a>mkdir<span class="w"> </span>-p<span class="w"> </span>data/work/by_city
+<a id="__codelineno-18-3" name="__codelineno-18-3" href="#__codelineno-18-3"></a>gdal<span class="w"> </span>vector<span class="w"> </span>info<span class="w"> </span>--format<span class="w"> </span>json<span class="w"> </span>--features<span class="w"> </span><span class="se">\</span>
+<a id="__codelineno-18-4" name="__codelineno-18-4" href="#__codelineno-18-4"></a><span class="w">  </span>--sql<span class="w"> </span><span class="s2">"SELECT DISTINCT city_name FROM city"</span><span class="w"> </span>data/work/city_6673.fgb<span class="w"> </span><span class="se">\</span>
+<a id="__codelineno-18-5" name="__codelineno-18-5" href="#__codelineno-18-5"></a><span class="w">  </span><span class="p">|</span><span class="w"> </span>jq<span class="w"> </span>-r<span class="w"> </span><span class="s1">'.layers[0].features[].properties.city_name'</span><span class="w"> </span><span class="se">\</span>
+<a id="__codelineno-18-6" name="__codelineno-18-6" href="#__codelineno-18-6"></a><span class="w">  </span><span class="p">|</span><span class="w"> </span><span class="k">while</span><span class="w"> </span><span class="nb">read</span><span class="w"> </span>-r<span class="w"> </span>city<span class="p">;</span><span class="w"> </span><span class="k">do</span>
+<a id="__codelineno-18-7" name="__codelineno-18-7" href="#__codelineno-18-7"></a><span class="w">      </span>gdal<span class="w"> </span>raster<span class="w"> </span>clip<span class="w"> </span>--quiet<span class="w"> </span>--overwrite<span class="w"> </span><span class="se">\</span>
+<a id="__codelineno-18-8" name="__codelineno-18-8" href="#__codelineno-18-8"></a><span class="w">        </span>--like<span class="w"> </span>data/work/city_6673.fgb<span class="w"> </span>--like-where<span class="w"> </span><span class="s2">"city_name = '</span><span class="si">${</span><span class="nv">city</span><span class="si">}</span><span class="s2">'"</span><span class="w"> </span><span class="se">\</span>
+<a id="__codelineno-18-9" name="__codelineno-18-9" href="#__codelineno-18-9"></a><span class="w">        </span>data/work/dem_6673.tif<span class="w"> </span><span class="s2">"data/work/by_city/</span><span class="si">${</span><span class="nv">city</span><span class="si">}</span><span class="s2">.tif"</span>
+<a id="__codelineno-18-10" name="__codelineno-18-10" href="#__codelineno-18-10"></a><span class="w">    </span><span class="k">done</span>
+<a id="__codelineno-18-11" name="__codelineno-18-11" href="#__codelineno-18-11"></a>ls<span class="w"> </span>data/work/by_city
+</code></pre></div>
+<ol>
+<li><code>gdal vector info ... --sql "SELECT DISTINCT city_name ..."</code>：市町村名の一覧を JSON で出す</li>
+<li><code>jq -r '...city_name'</code>：市町村名だけを1行ずつ取り出す</li>
+<li><code>while read -r city; do … done</code>：1行ずつ <code>city</code> に入れて、切り抜きを繰り返す</li>
+</ol>
+<h2 id="54-25">5.4 複数データの一括処理（25分）<a class="headerlink" href="#54-25" title="Permanent link">&para;</a></h2>
+<p>市町村ごとの標高統計を、1つの CSV にまとめます。</p>
+<h3 id="1_1">方法1：ループで書く<a class="headerlink" href="#1_1" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-19-1" name="__codelineno-19-1" href="#__codelineno-19-1"></a><span class="nv">OUT</span><span class="o">=</span>data/output/elevation_by_city_loop.csv
+<a id="__codelineno-19-2" name="__codelineno-19-2" href="#__codelineno-19-2"></a>mkdir<span class="w"> </span>-p<span class="w"> </span>data/output
+<a id="__codelineno-19-3" name="__codelineno-19-3" href="#__codelineno-19-3"></a><span class="nb">echo</span><span class="w"> </span><span class="s2">"city,min,max,mean,std"</span><span class="w"> </span>&gt;<span class="w"> </span><span class="s2">"</span><span class="nv">$OUT</span><span class="s2">"</span>
+<a id="__codelineno-19-4" name="__codelineno-19-4" href="#__codelineno-19-4"></a>
+<a id="__codelineno-19-5" name="__codelineno-19-5" href="#__codelineno-19-5"></a><span class="k">for</span><span class="w"> </span>f<span class="w"> </span><span class="k">in</span><span class="w"> </span>data/work/by_city/*.tif<span class="p">;</span><span class="w"> </span><span class="k">do</span>
+<a id="__codelineno-19-6" name="__codelineno-19-6" href="#__codelineno-19-6"></a><span class="w">  </span><span class="nv">city</span><span class="o">=</span><span class="k">$(</span>basename<span class="w"> </span><span class="s2">"</span><span class="nv">$f</span><span class="s2">"</span><span class="w"> </span>.tif<span class="k">)</span>
+<a id="__codelineno-19-7" name="__codelineno-19-7" href="#__codelineno-19-7"></a><span class="w">  </span>gdal<span class="w"> </span>raster<span class="w"> </span>info<span class="w"> </span>--stats<span class="w"> </span>--format<span class="w"> </span>json<span class="w"> </span><span class="s2">"</span><span class="nv">$f</span><span class="s2">"</span><span class="w"> </span><span class="se">\</span>
+<a id="__codelineno-19-8" name="__codelineno-19-8" href="#__codelineno-19-8"></a><span class="w">    </span><span class="p">|</span><span class="w"> </span>jq<span class="w"> </span>-r<span class="w"> </span>--arg<span class="w"> </span>c<span class="w"> </span><span class="s2">"</span><span class="nv">$city</span><span class="s2">"</span><span class="w"> </span><span class="s1">'.bands[0] | [$c, .minimum, .maximum, .mean, .stdDev] | @csv'</span><span class="w"> </span><span class="se">\</span>
+<a id="__codelineno-19-9" name="__codelineno-19-9" href="#__codelineno-19-9"></a><span class="w">    </span>&gt;&gt;<span class="w"> </span><span class="s2">"</span><span class="nv">$OUT</span><span class="s2">"</span>
+<a id="__codelineno-19-10" name="__codelineno-19-10" href="#__codelineno-19-10"></a><span class="k">done</span>
+<a id="__codelineno-19-11" name="__codelineno-19-11" href="#__codelineno-19-11"></a>cat<span class="w"> </span><span class="s2">"</span><span class="nv">$OUT</span><span class="s2">"</span>
+</code></pre></div>
+<h3 id="2">方法2：専用のコマンドを使う<a class="headerlink" href="#2" title="Permanent link">&para;</a></h3>
+<div class="highlight"><span class="filename">scripts/02_stats.sh</span><pre><span></span><code><a id="__codelineno-20-1" name="__codelineno-20-1" href="#__codelineno-20-1"></a><span class="ch">#!/usr/bin/env bash</span>
+<a id="__codelineno-20-2" name="__codelineno-20-2" href="#__codelineno-20-2"></a><span class="c1"># 市町村ごと・流域ごとの標高統計を CSV にする</span>
+<a id="__codelineno-20-3" name="__codelineno-20-3" href="#__codelineno-20-3"></a><span class="nb">set</span><span class="w"> </span>-euo<span class="w"> </span>pipefail
+<a id="__codelineno-20-4" name="__codelineno-20-4" href="#__codelineno-20-4"></a>
+<a id="__codelineno-20-5" name="__codelineno-20-5" href="#__codelineno-20-5"></a><span class="nv">WORK</span><span class="o">=</span>data/work
+<a id="__codelineno-20-6" name="__codelineno-20-6" href="#__codelineno-20-6"></a><span class="nv">OUT</span><span class="o">=</span>data/output
+<a id="__codelineno-20-7" name="__codelineno-20-7" href="#__codelineno-20-7"></a>mkdir<span class="w"> </span>-p<span class="w"> </span><span class="s2">"</span><span class="nv">$OUT</span><span class="s2">"</span>
+<a id="__codelineno-20-8" name="__codelineno-20-8" href="#__codelineno-20-8"></a>
+<a id="__codelineno-20-9" name="__codelineno-20-9" href="#__codelineno-20-9"></a><span class="c1"># 市町村ごと</span>
+<a id="__codelineno-20-10" name="__codelineno-20-10" href="#__codelineno-20-10"></a>gdal<span class="w"> </span>raster<span class="w"> </span>zonal-stats<span class="w"> </span>--overwrite<span class="w"> </span><span class="se">\</span>
+<a id="__codelineno-20-11" name="__codelineno-20-11" href="#__codelineno-20-11"></a><span class="w">  </span>--zones<span class="w"> </span><span class="s2">"</span><span class="nv">$WORK</span><span class="s2">/city_6673.fgb"</span><span class="w"> </span>--include-field<span class="w"> </span>city_name<span class="w"> </span><span class="se">\</span>
+<a id="__codelineno-20-12" name="__codelineno-20-12" href="#__codelineno-20-12"></a><span class="w">  </span>--stat<span class="w"> </span>min<span class="w"> </span>--stat<span class="w"> </span>max<span class="w"> </span>--stat<span class="w"> </span>mean<span class="w"> </span>--stat<span class="w"> </span>stdev<span class="w"> </span><span class="se">\</span>
+<a id="__codelineno-20-13" name="__codelineno-20-13" href="#__codelineno-20-13"></a><span class="w">  </span><span class="s2">"</span><span class="nv">$WORK</span><span class="s2">/dem_6673.tif"</span><span class="w"> </span><span class="s2">"</span><span class="nv">$OUT</span><span class="s2">/elevation_by_city.csv"</span>
+<a id="__codelineno-20-14" name="__codelineno-20-14" href="#__codelineno-20-14"></a>
+<a id="__codelineno-20-15" name="__codelineno-20-15" href="#__codelineno-20-15"></a><span class="c1"># 流域ごと</span>
+<a id="__codelineno-20-16" name="__codelineno-20-16" href="#__codelineno-20-16"></a>gdal<span class="w"> </span>raster<span class="w"> </span>zonal-stats<span class="w"> </span>--overwrite<span class="w"> </span><span class="se">\</span>
+<a id="__codelineno-20-17" name="__codelineno-20-17" href="#__codelineno-20-17"></a><span class="w">  </span>--zones<span class="w"> </span><span class="s2">"</span><span class="nv">$WORK</span><span class="s2">/basin_6673.fgb"</span><span class="w"> </span>--include-field<span class="w"> </span>basin_id<span class="w"> </span><span class="se">\</span>
+<a id="__codelineno-20-18" name="__codelineno-20-18" href="#__codelineno-20-18"></a><span class="w">  </span>--stat<span class="w"> </span>mean<span class="w"> </span><span class="se">\</span>
+<a id="__codelineno-20-19" name="__codelineno-20-19" href="#__codelineno-20-19"></a><span class="w">  </span><span class="s2">"</span><span class="nv">$WORK</span><span class="s2">/dem_6673.tif"</span><span class="w"> </span><span class="s2">"</span><span class="nv">$OUT</span><span class="s2">/elevation_by_basin.csv"</span>
+<a id="__codelineno-20-20" name="__codelineno-20-20" href="#__codelineno-20-20"></a>
+<a id="__codelineno-20-21" name="__codelineno-20-21" href="#__codelineno-20-21"></a>gdal<span class="w"> </span>--version<span class="w"> </span>&gt;<span class="w"> </span><span class="s2">"</span><span class="nv">$OUT</span><span class="s2">/env.txt"</span>
+<a id="__codelineno-20-22" name="__codelineno-20-22" href="#__codelineno-20-22"></a><span class="nb">echo</span><span class="w"> </span><span class="s2">"wrote: </span><span class="nv">$OUT</span><span class="s2">/elevation_by_city.csv </span><span class="nv">$OUT</span><span class="s2">/elevation_by_basin.csv"</span>
+</code></pre></div>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-21-1" name="__codelineno-21-1" href="#__codelineno-21-1"></a>bash<span class="w"> </span>scripts/02_stats.sh
+<a id="__codelineno-21-2" name="__codelineno-21-2" href="#__codelineno-21-2"></a>head<span class="w"> </span>data/output/elevation_by_city.csv
+</code></pre></div>
+<p><code>gdal raster zonal-stats</code> は、<strong>ゾーン</strong>（市町村や流域などの区域）ごとにラスタの値を集計するコマンドです。ループを書かなくても、1行で同じことができます。流域ごとの集計も、<code>--zones</code> を変えるだけです。</p>
+<div class="admonition example">
+<p class="admonition-title">自分で確かめる（倉吉市）</p>
+<p>方法1と方法2で、倉吉市の平均標高を比べてみましょう。大きく違う値になったら、NoData の扱いを確認します（<a href="../../day1/03-processing/#nodata">3.2 の NoData</a>）。</p>
+</div>
+<div class="admonition question">
+<p class="admonition-title">考えてみよう</p>
+<p>方法1と方法2で、結果はわずかに（1m未満）違います。なぜでしょうか？
+（ヒント：方法1は「切り抜いたラスタ」、方法2は「元のラスタとポリゴン」から計算している。境界のセルの扱いは？）</p>
+<p>道具が増えると、同じ問いに複数の解き方が生まれます。<strong>どちらで計算したかが記録に残っていれば</strong>、違いを後から説明できます。</p>
+</div>
+<details class="example">
+<summary>発展：エラーなく動いた解析を、どう検証するか</summary>
+<p>NoData を設定していない標高データで同じ計算をすると、方法2と大きく食い違うことがあります。コマンドはどれもエラーなく終わります。</p>
+<ol>
+<li><code>data/work/by_city/倉吉市.tif</code> と <code>data/work/city_6673.fgb</code> を QGIS で重ねて表示する</li>
+<li>市境の <strong>外側</strong> の画素をクリックして、値を確かめる（NoData 設定ありなら「データなし」、設定なしなら 0）</li>
+<li>NoData の有無で、平均がどう変わるかを比べる</li>
+</ol>
+<p>「エラーが出ない」ことは「結果が正しい」ことを意味しません。<strong>期待される値と照らし合わせる習慣</strong> が、研究では欠かせません。</p>
+</details>
+<div class="admonition example">
+<p class="admonition-title">やってみよう</p>
+<p>平均標高が最も高い市町村を、CSV を目で見て探すのではなく、コマンドで出してみましょう。</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-22-1" name="__codelineno-22-1" href="#__codelineno-22-1"></a>sort<span class="w"> </span>-t,<span class="w"> </span>-k4<span class="w"> </span>-n<span class="w"> </span>-r<span class="w"> </span>data/output/elevation_by_city.csv<span class="w"> </span><span class="p">|</span><span class="w"> </span>head<span class="w"> </span>-3
+</code></pre></div>
+<p>（<code>sort -t, -k4 -n -r</code>：<code>,</code> 区切りの <strong>4列目</strong> を、<strong>数値として</strong>、<strong>大きい順</strong> に並べる）</p>
+</div>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+  <script>var tabs=__md_get("__tabs");if(Array.isArray(tabs))e:for(var set of document.querySelectorAll(".tabbed-set")){var labels=set.querySelector(".tabbed-labels");for(var tab of tabs)for(var label of labels.getElementsByTagName("label"))if(label.innerText.trim()===tab){var input=document.getElementById(label.htmlFor);input.checked=!0;continue e}}</script>
+
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  ページトップへ戻る
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+      
+      <nav class="md-footer__inner md-grid" aria-label="フッター" >
+        
+          
+          <a href="../../cheatsheet/" class="md-footer__link md-footer__link--prev" aria-label="前: コマンド早見表">
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                前
+              </span>
+              <div class="md-ellipsis">
+                コマンド早見表
+              </div>
+            </div>
+          </a>
+        
+        
+          
+          <a href="../06-reproducibility/" class="md-footer__link md-footer__link--next" aria-label="次: 6. 再現可能なワークフローとは">
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                次
+              </span>
+              <div class="md-ellipsis">
+                6. 再現可能なワークフローとは
+              </div>
+            </div>
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"/></svg>
+            </div>
+          </a>
+        
+      </nav>
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+    <div class="md-copyright__highlight">
+      &copy; 2026 Nobusuke Iwasaki / 文章: <a href="https://creativecommons.org/licenses/by/4.0/deed.ja">CC BY 4.0</a> / コード: <a href="https://unlicense.org/">The Unlicense</a>
+    </div>
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.sections", "navigation.expand", "navigation.footer", "navigation.top", "toc.follow", "content.code.copy", "content.tabs.link", "search.highlight"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "\u30b3\u30d4\u30fc\u3057\u307e\u3057\u305f", "clipboard.copy": "\u30af\u30ea\u30c3\u30d7\u30dc\u30fc\u30c9\u3078\u30b3\u30d4\u30fc", "search.result.more.one": "\u3053\u306e\u30da\u30fc\u30b8\u5185\u306b\u3082\u30461\u4ef6\u898b\u3064\u304b\u308a\u307e\u3057\u305f", "search.result.more.other": "\u3053\u306e\u30da\u30fc\u30b8\u5185\u306b\u3042\u3068#\u4ef6\u898b\u3064\u304b\u308a\u307e\u3057\u305f", "search.result.none": "\u4f55\u3082\u898b\u3064\u304b\u308a\u307e\u305b\u3093\u3067\u3057\u305f", "search.result.one": "1\u4ef6\u898b\u3064\u304b\u308a\u307e\u3057\u305f", "search.result.other": "#\u4ef6\u898b\u3064\u304b\u308a\u307e\u3057\u305f", "search.result.placeholder": "\u691c\u7d22\u30ad\u30fc\u30ef\u30fc\u30c9\u3092\u5165\u529b\u3057\u3066\u304f\u3060\u3055\u3044", "search.result.term.missing": "\u691c\u7d22\u306b\u542b\u307e\u308c\u306a\u3044", "select.version": "\u30d0\u30fc\u30b8\u30e7\u30f3\u5207\u308a\u66ff\u3048"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+    
+  </body>
+</html>

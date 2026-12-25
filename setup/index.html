@@ -1,0 +1,1685 @@
+
+<!doctype html>
+<html lang="ja" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="鳥取大学 景観生態学特論（集中講義）「CLIによる空間データ処理の基礎とワークフロー設計」">
+      
+      
+        <meta name="author" content="岩崎亘典">
+      
+      
+        <link rel="canonical" href="https://toridai-gis-lab.github.io/Advanced-Landscape-Ecology/setup/">
+      
+      
+        <link rel="prev" href="../day1/01-orientation/">
+      
+      
+        <link rel="next" href="../day1/02-terminal/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
+    
+    
+      
+        <title>2-1. 環境構築（Codespace） - 景観生態学特論</title>
+      
+    
+    
+      <link rel="stylesheet" href="../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+    <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="teal" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#2-1-codespace" class="md-skip">
+          コンテンツにスキップ
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="ヘッダー">
+    <a href=".." title="景観生態学特論" class="md-header__button md-logo" aria-label="景観生態学特論" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            景観生態学特論
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              2-1. 環境構築（Codespace）
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="default" data-md-color-primary="teal" data-md-color-accent="indigo"  aria-label="ダークモード"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="ダークモード" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m17.75 4.09-2.53 1.94.91 3.06-2.63-1.81-2.63 1.81.91-3.06-2.53-1.94L12.44 4l1.06-3 1.06 3zm3.5 6.91-1.64 1.25.59 1.98-1.7-1.17-1.7 1.17.59-1.98L15.75 11l2.06-.05L18.5 9l.69 1.95zm-2.28 4.95c.83-.08 1.72 1.1 1.19 1.85-.32.45-.66.87-1.08 1.27C15.17 23 8.84 23 4.94 19.07c-3.91-3.9-3.91-10.24 0-14.14.4-.4.82-.76 1.27-1.08.75-.53 1.93.36 1.85 1.19-.27 2.86.69 5.83 2.89 8.02a9.96 9.96 0 0 0 8.02 2.89m-1.64 2.02a12.08 12.08 0 0 1-7.8-3.47c-2.17-2.19-3.33-5-3.49-7.82-2.81 3.14-2.7 7.96.31 10.98 3.02 3.01 7.84 3.12 10.98.31"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="slate" data-md-color-primary="teal" data-md-color-accent="indigo"  aria-label="ライトモード"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="ライトモード" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3m0-7 2.39 3.42C13.65 5.15 12.84 5 12 5s-1.65.15-2.39.42zM3.34 7l4.16-.35A7.2 7.2 0 0 0 5.94 8.5c-.44.74-.69 1.5-.83 2.29zm.02 10 1.76-3.77a7.131 7.131 0 0 0 2.38 4.14zM20.65 7l-1.77 3.79a7.02 7.02 0 0 0-2.38-4.15zm-.01 10-4.14.36c.59-.51 1.12-1.14 1.54-1.86.42-.73.69-1.5.83-2.29zM12 22l-2.41-3.44c.74.27 1.55.44 2.41.44.82 0 1.63-.17 2.37-.44z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="検索" placeholder="検索" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="検索">
+        
+        <button type="reset" class="md-search__icon md-icon" title="クリア" aria-label="クリア" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            検索を初期化
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/Toridai-GIS-Lab/Advanced-Landscape-Ecology" title="リポジトリへ" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    GitHub
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="ナビゲーション" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href=".." title="景観生態学特論" class="md-nav__button md-logo" aria-label="景観生態学特論" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    景観生態学特論
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/Toridai-GIS-Lab/Advanced-Landscape-Ecology" title="リポジトリへ" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    GitHub
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_1" >
+        
+          
+          <label class="md-nav__link" for="__nav_1" id="__nav_1_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    講義のねらい
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_1_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_1">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    講義のねらい
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href=".." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    はじめに
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../process/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    過程が残る道具を使う
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    1日目 CLIによる空間データ処理の基礎
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    1日目 CLIによる空間データ処理の基礎
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../day1/01-orientation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    1. オリエンテーション
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    2-1. 環境構築（Codespace）
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    2-1. 環境構築（Codespace）
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="目次">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      目次
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        最初に：ターミナルとシェル
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#github-codespaces" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        GitHub Codespaces とは
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="GitHub Codespaces とは">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        費用について
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        起動の手順
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="起動の手順">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. 講義のリポジトリを開く
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#2-fork-1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. fork する（最初の1回だけ）
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#3-fork-codespace" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. 自分の fork から Codespace を作る
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#4" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. 起動を待つ
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#5" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. ターミナルで確認する
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#6-1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6. 標高データを取得する（最初の1回だけ）
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#7" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7. 授業開始前の動作確認
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#codespace-pc" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Codespace と自分の PC の間でファイルをやり取りする
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2回目以降
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_4" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        講師が資料を更新したとき
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#pc" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        講義の後に：自分のPCで使う
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../day1/02-terminal/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    2-2. はじめてのターミナル
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../day1/02-terminal-answers/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    2-2. 練習問題の答え
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../gdal/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    2-3. GDAL とは
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../data/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    2-4. 配布データ
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../day1/02-basics/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    2-5. データを確かめる
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../day1/03-processing/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    3. ラスタ・ベクタ処理の基本
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../day1/03-shapefile/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    コラム：Shapefile を扱う
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../day1/04-exercise/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    4. ミニ演習
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../cheatsheet/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    コマンド早見表
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    2日目 ワークフロー設計と研究応用
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    2日目 ワークフロー設計と研究応用
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../day2/05-batch/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    5. コマンドの連結とバッチ処理
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../day2/06-reproducibility/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    6. 再現可能なワークフローとは
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../day2/07-project/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    7. 小規模プロジェクト演習
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../day2/08-discussion/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    8. 研究接続ディスカッション
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../day2/09-summary/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    9. まとめ
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="目次">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      目次
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        最初に：ターミナルとシェル
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#github-codespaces" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        GitHub Codespaces とは
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="GitHub Codespaces とは">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        費用について
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        起動の手順
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="起動の手順">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. 講義のリポジトリを開く
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#2-fork-1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. fork する（最初の1回だけ）
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#3-fork-codespace" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. 自分の fork から Codespace を作る
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#4" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. 起動を待つ
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#5" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. ターミナルで確認する
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#6-1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6. 標高データを取得する（最初の1回だけ）
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#7" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7. 授業開始前の動作確認
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#codespace-pc" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Codespace と自分の PC の間でファイルをやり取りする
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2回目以降
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_4" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        講師が資料を更新したとき
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#pc" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        講義の後に：自分のPCで使う
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+  
+  
+
+
+<h1 id="2-1-codespace">2-1. 環境構築（Codespace）<a class="headerlink" href="#2-1-codespace" title="Permanent link">&para;</a></h1>
+<p>この講義では、全員が <strong>同じ環境</strong> で作業できることを優先し、<strong>GitHub Codespaces</strong> を使います。</p>
+<h2 id="_1">最初に：ターミナルとシェル<a class="headerlink" href="#_1" title="Permanent link">&para;</a></h2>
+<p>この講義の作業は、すべて <strong>ターミナル</strong> で行います。ターミナルは、マウスではなく <strong>文字で命令を打って</strong> コンピュータを操作する画面です。打った命令を読んで実行するプログラムを <strong>シェル</strong> と呼び、この講義では <strong>bash</strong>（バッシュ）というシェルを使います。</p>
+<p>ターミナルの使い方は、次の <a href="../day1/02-terminal/">2-2. はじめてのターミナル</a> で一から説明します。ここでは「文字で命令を打つ画面がある」とだけ覚えておけば十分です。</p>
+<h2 id="github-codespaces">GitHub Codespaces とは<a class="headerlink" href="#github-codespaces" title="Permanent link">&para;</a></h2>
+<p><strong>GitHub Codespaces</strong>（コードスペース）は、<strong>インターネットの向こう側（クラウド）にある Linux のコンピュータを、ブラウザから使える</strong> サービスです。</p>
+<pre class="mermaid"><code>flowchart LR
+  A["あなたのPC&lt;br&gt;（ブラウザだけ）"] -- インターネット --&gt; B["GitHub のクラウド上の&lt;br&gt;Linux コンピュータ&lt;br&gt;（GDAL などが入っている）"]</code></pre>
+<ul>
+<li>自分のPCには、<strong>何もインストールしなくてよい</strong>（ブラウザだけあればよい）</li>
+<li>Windows でも Mac でも、全員が <strong>まったく同じ環境</strong> になる</li>
+<li>講義に必要なソフト（GDAL、jq、Git）は、最初から入っている</li>
+<li>画面は <strong>VS Code</strong>（プログラムを書くための定番エディタ）と同じ見た目で、下半分がターミナル</li>
+</ul>
+<h3 id="_2">費用について<a class="headerlink" href="#_2" title="Permanent link">&para;</a></h3>
+<p>GitHub の個人アカウント（無料プラン）には、毎月 <strong>120コア時間（2コアのマシンで60時間）</strong> と <strong>15GB のストレージ</strong> の無料枠があります。2日間の講義で使うのは十数時間なので、<strong>無料枠に収まります</strong>。使った分は、起動した人自身のアカウントの無料枠から差し引かれます。</p>
+<div class="admonition tip">
+<p class="admonition-title">使い終わったら</p>
+<p>ブラウザのタブを閉じれば、しばらく（初期設定では30分）操作がないと自動で停止し、無料枠の消費も止まります。
+講義が終わって不要になったら、<a href="https://github.com/codespaces">https://github.com/codespaces</a> の一覧から削除しておきましょう。</p>
+</div>
+<h2 id="_3">起動の手順<a class="headerlink" href="#_3" title="Permanent link">&para;</a></h2>
+<p>事前に <a href="https://github.com/">GitHub</a> のアカウントを作り、ログインしておいてください。</p>
+<p>この講義では、講義のリポジトリを <strong>fork（フォーク）</strong> して、<strong>自分用のコピー</strong> で作業します。</p>
+<div class="admonition info">
+<p class="admonition-title">リポジトリと fork</p>
+<ul>
+<li><strong>リポジトリ</strong>：ファイル一式と、その変更履歴をまとめて保管する場所</li>
+<li><strong>fork</strong>：他の人のリポジトリを、<strong>自分のアカウントにコピー</strong> したもの。自由に書き換えたり、記録（コミット）を送ったり（push）できる。元のリポジトリとのつながりは残るので、講師が資料を直したら、その修正を取り込める</li>
+</ul>
+<p>講義のリポジトリそのものは、受講者は書き換えられません。自分の fork を作ることで、<strong>自分の作業を GitHub に記録として残せる</strong> ようになります。fork した内容は公開されます。</p>
+</div>
+<h3 id="1">1. 講義のリポジトリを開く<a class="headerlink" href="#1" title="Permanent link">&para;</a></h3>
+<p><a href="https://github.com/Toridai-GIS-Lab/Advanced-Landscape-Ecology">https://github.com/Toridai-GIS-Lab/Advanced-Landscape-Ecology</a> を開きます。</p>
+<h3 id="2-fork-1">2. fork する（最初の1回だけ）<a class="headerlink" href="#2-fork-1" title="Permanent link">&para;</a></h3>
+<p>右上の <strong>「Fork」</strong> ボタンを押します。</p>
+<p><img alt="Fork ボタン" loading="lazy" src="../assets/screenshots/fork_button.png" /></p>
+<p>「Create a new fork」の画面になります。何も変えずに、緑の <strong>「Create fork」</strong> を押します。</p>
+<p><img alt="Create a new fork の画面" loading="lazy" src="../assets/screenshots/fork_create.png" /></p>
+<p>数秒で、<strong>自分のアカウントの下に</strong> 同じ名前のリポジトリができます。画面左上が <code>自分のユーザー名 / Advanced-Landscape-Ecology</code> になっていることを確かめてください。</p>
+<h3 id="3-fork-codespace">3. 自分の fork から Codespace を作る<a class="headerlink" href="#3-fork-codespace" title="Permanent link">&para;</a></h3>
+<p><strong>自分の fork のページで</strong>、緑の <strong>「&lt;&gt; Code」</strong> ボタンを押し、<strong>「Codespaces」</strong> タブを選び、<strong>「Create codespace on main」</strong> を押します。</p>
+<p><img alt="Code ボタンから Codespaces タブを開いたところ" loading="lazy" src="../assets/screenshots/codespaces_create.png" /></p>
+<p>（上の画像は講義のリポジトリで、すでに Codespace を1つ作ってある場合の表示です。初めての場合は、緑の「Create codespace on main」ボタンが表示されます。）</p>
+<div class="admonition warning">
+<p class="admonition-title">必ず「自分の fork」から作る</p>
+<p>講義のリポジトリ（<code>Toridai-GIS-Lab/...</code>）のページから Codespace を作ると、作業はできますが、<strong>自分の記録を GitHub に送れません</strong>。
+Codespace を作る前に、画面左上が <strong>自分のユーザー名</strong> になっているか確かめましょう。</p>
+</div>
+<h3 id="4">4. 起動を待つ<a class="headerlink" href="#4" title="Permanent link">&para;</a></h3>
+<p>新しいタブで、ブラウザ版の VS Code が開きます。初回は環境の準備に <strong>数分</strong> かかります。</p>
+<p>途中で「<strong>このフォルダー内のファイルの作成者を信頼しますか?</strong>」と聞かれたら、<strong>「フォルダーを信頼して続行」</strong> を押します。講義のリポジトリは講師が作ったものなので、信頼して問題ありません。信頼しないとターミナルが使えません。</p>
+<p><img alt="フォルダーの信頼を確認する画面" loading="lazy" src="../assets/screenshots/codespace_trust.png" /></p>
+<h3 id="5">5. ターミナルで確認する<a class="headerlink" href="#5" title="Permanent link">&para;</a></h3>
+<p>画面下部のターミナルに <code>course $</code> と表示されたら準備完了です。次のように打って <code>Enter</code> を押します。</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>gdal<span class="w"> </span>--version
+</code></pre></div>
+<p><code>GDAL 3.13.3, released ...</code> と表示されれば成功です。</p>
+<p><img alt="Codespace の画面" loading="lazy" src="../assets/screenshots/codespace_terminal.png" /></p>
+<table>
+<thead>
+<tr>
+<th>画面の場所</th>
+<th>名前</th>
+<th>役割</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>左</td>
+<td>エクスプローラー</td>
+<td>ファイルとフォルダの一覧。クリックすると上のエディタで開く</td>
+</tr>
+<tr>
+<td>右上</td>
+<td>エディタ</td>
+<td>ファイルの中身を見たり、書き換えたりする</td>
+</tr>
+<tr>
+<td>右下</td>
+<td><strong>ターミナル</strong></td>
+<td>コマンドを打つ場所。この講義の作業の大半はここで行う</td>
+</tr>
+</tbody>
+</table>
+<p>ターミナルが見当たらないときは、<code>Ctrl + @</code>（Mac は <code>Ctrl + @</code> または <code>Cmd + J</code>）で開けます。</p>
+<h3 id="6-1">6. 標高データを取得する（最初の1回だけ）<a class="headerlink" href="#6-1" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>bash<span class="w"> </span>scripts/00_get_dem.sh
+</code></pre></div>
+<p>詳しくは <a href="../data/">配布データ</a> を参照してください。</p>
+<h3 id="7">7. 授業開始前の動作確認<a class="headerlink" href="#7" title="Permanent link">&para;</a></h3>
+<p>ここまでできたら、ターミナルで次の4つを順に実行して、表示を確かめます。</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="nb">pwd</span>
+<a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a>gdal<span class="w"> </span>--version
+<a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a>gdal<span class="w"> </span>vector<span class="w"> </span>info<span class="w"> </span>--summary<span class="w"> </span>data/raw/tottori_city.fgb
+<a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a>ls<span class="w"> </span>data/raw/dem
+</code></pre></div>
+<table>
+<thead>
+<tr>
+<th>コマンド</th>
+<th>期待される表示</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>pwd</code></td>
+<td><code>/workspaces/Advanced-Landscape-Ecology</code></td>
+</tr>
+<tr>
+<td><code>gdal --version</code></td>
+<td><code>GDAL 3.13.3, ...</code></td>
+</tr>
+<tr>
+<td><code>gdal vector info --summary ...</code></td>
+<td><code>1: city (Multi Polygon)</code></td>
+</tr>
+<tr>
+<td><code>ls data/raw/dem</code></td>
+<td><code>dem_N35E132.tif</code> <code>dem_N35E133.tif</code> <code>dem_N35E134.tif</code> の3つ</td>
+</tr>
+</tbody>
+</table>
+<p>4つとも期待どおりなら <strong>準備完了</strong> です。どれかが違うときは、授業の前に講師に連絡してください（環境の問題か、操作の問題かを、授業前に切り分けられます）。</p>
+<h3 id="codespace-pc">Codespace と自分の PC の間でファイルをやり取りする<a class="headerlink" href="#codespace-pc" title="Permanent link">&para;</a></h3>
+<p>QGIS など自分の PC のソフトで結果を見るときは、ファイルをダウンロードします。</p>
+<pre class="mermaid"><code>flowchart LR
+  C["Codespace&lt;br&gt;（クラウド）"] -- "エクスプローラーで右クリック&lt;br&gt;→「ダウンロード」" --&gt; P["自分の PC&lt;br&gt;（QGIS で開く）"]
+  P -- "エクスプローラーに&lt;br&gt;ドラッグ＆ドロップ" --&gt; C</code></pre>
+<h3 id="2">2回目以降<a class="headerlink" href="#2" title="Permanent link">&para;</a></h3>
+<p><a href="https://github.com/codespaces">https://github.com/codespaces</a> を開くと、作成済みの Codespace が一覧で表示されます。名前を押せば、前回の続きから再開できます。<strong>毎回新しく作る必要はありません。</strong></p>
+<p><img alt="作成済みの Codespace の一覧" loading="lazy" src="../assets/screenshots/codespaces_list.png" /></p>
+<h3 id="_4">講師が資料を更新したとき<a class="headerlink" href="#_4" title="Permanent link">&para;</a></h3>
+<p>講義の途中で、講師が資料やスクリプトを直すことがあります。その修正は、次の2段階で自分の Codespace に取り込みます。</p>
+<ol>
+<li><strong>自分の fork のページ</strong> を開き、ファイル一覧の上にある <strong>「Sync fork」</strong> →「<strong>Update branch</strong>」を押す（講義のリポジトリの修正が、自分の fork に取り込まれる）</li>
+<li>Codespace のターミナルで、次を実行する（自分の fork の内容が、Codespace に取り込まれる）</li>
+</ol>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>git<span class="w"> </span>pull
+</code></pre></div>
+<div class="admonition tip">
+<p class="admonition-title">「Sync fork」で衝突と言われたら</p>
+<p>講義のリポジトリと同じファイルを自分でも書き換えていると、うまく取り込めないことがあります。困ったら講師に声をかけてください。
+自分の作業は、講義のファイルを直接書き換えず、<strong>新しいファイル</strong>（例：<code>exercise_cli.sh</code>）に書くようにすると、衝突はほとんど起きません。</p>
+</div>
+<div class="admonition note">
+<p class="admonition-title">環境そのものも、コードとして残っている</p>
+<p>この Codespace の中身（GDAL のバージョン、追加のソフトなど）は、リポジトリの <code>.devcontainer/</code> フォルダにある設定ファイルで決まっています。
+<strong>環境の作り方まで、人に渡せる形で残っている</strong> ことも、この講義のテーマ（<a href="../process/">過程が残る道具を使う</a>）の一部です。</p>
+</div>
+<h2 id="pc">講義の後に：自分のPCで使う<a class="headerlink" href="#pc" title="Permanent link">&para;</a></h2>
+<p>講義の後も自分の研究で使いたい人は、自分のPCに GDAL を入れます。conda-forge という配布元を使うのが確実です。</p>
+<div class="tabbed-set tabbed-alternate" data-tabs="1:2"><input checked="checked" id="__tabbed_1_1" name="__tabbed_1" type="radio" /><input id="__tabbed_1_2" name="__tabbed_1" type="radio" /><div class="tabbed-labels"><label for="__tabbed_1_1">Windows</label><label for="__tabbed_1_2">macOS / Linux</label></div>
+<div class="tabbed-content">
+<div class="tabbed-block">
+<ol>
+<li><a href="https://github.com/conda-forge/miniforge">Miniforge</a> をインストール</li>
+<li><a href="https://gitforwindows.org/">Git for Windows</a> をインストール（Git Bash という bash が付いてくる）</li>
+<li>Miniforge Prompt で以下を実行</li>
+</ol>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a>conda<span class="w"> </span>create<span class="w"> </span>-n<span class="w"> </span>cligis<span class="w"> </span>-c<span class="w"> </span>conda-forge<span class="w"> </span><span class="s2">"gdal&gt;=3.13"</span><span class="w"> </span>jq
+<a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a>conda<span class="w"> </span>activate<span class="w"> </span>cligis
+<a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a>gdal<span class="w"> </span>--version
+</code></pre></div>
+<div class="admonition warning">
+<p class="admonition-title">Warning</p>
+<p>QGIS に付いてくる OSGeo4W Shell でも GDAL は動きますが、中身は Windows の <code>cmd</code> です。2日目の <code>for</code> ループやシェルスクリプトがそのまま動かないため、この講義では勧めません。
+WSL（Windows Subsystem for Linux）が使える人は、WSL 上で macOS / Linux の手順に従ってください。</p>
+</div>
+</div>
+<div class="tabbed-block">
+<div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="c1"># Miniforge をインストールしたあと</span>
+<a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a>conda<span class="w"> </span>create<span class="w"> </span>-n<span class="w"> </span>cligis<span class="w"> </span>-c<span class="w"> </span>conda-forge<span class="w"> </span><span class="s2">"gdal&gt;=3.13"</span><span class="w"> </span>jq
+<a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a>conda<span class="w"> </span>activate<span class="w"> </span>cligis
+<a id="__codelineno-5-4" name="__codelineno-5-4" href="#__codelineno-5-4"></a>gdal<span class="w"> </span>--version
+</code></pre></div>
+</div>
+</div>
+</div>
+<div class="admonition warning">
+<p class="admonition-title">GDAL のバージョンについて</p>
+<p>この講義で使う <code>gdal</code> コマンドは GDAL 3.11 で導入され、その後のバージョンで機能が次々に追加されています。資料のコマンドは <strong>GDAL 3.13.3 で動作確認</strong> しています。
+QGIS に同梱されている GDAL は古い場合があるので、必ず <code>gdal --version</code> で確認してください。</p>
+</div>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+  <script>var tabs=__md_get("__tabs");if(Array.isArray(tabs))e:for(var set of document.querySelectorAll(".tabbed-set")){var labels=set.querySelector(".tabbed-labels");for(var tab of tabs)for(var label of labels.getElementsByTagName("label"))if(label.innerText.trim()===tab){var input=document.getElementById(label.htmlFor);input.checked=!0;continue e}}</script>
+
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  ページトップへ戻る
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+      
+      <nav class="md-footer__inner md-grid" aria-label="フッター" >
+        
+          
+          <a href="../day1/01-orientation/" class="md-footer__link md-footer__link--prev" aria-label="前: 1. オリエンテーション">
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                前
+              </span>
+              <div class="md-ellipsis">
+                1. オリエンテーション
+              </div>
+            </div>
+          </a>
+        
+        
+          
+          <a href="../day1/02-terminal/" class="md-footer__link md-footer__link--next" aria-label="次: 2-2. はじめてのターミナル">
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                次
+              </span>
+              <div class="md-ellipsis">
+                2-2. はじめてのターミナル
+              </div>
+            </div>
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"/></svg>
+            </div>
+          </a>
+        
+      </nav>
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+    <div class="md-copyright__highlight">
+      &copy; 2026 Nobusuke Iwasaki / 文章: <a href="https://creativecommons.org/licenses/by/4.0/deed.ja">CC BY 4.0</a> / コード: <a href="https://unlicense.org/">The Unlicense</a>
+    </div>
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": ["navigation.sections", "navigation.expand", "navigation.footer", "navigation.top", "toc.follow", "content.code.copy", "content.tabs.link", "search.highlight"], "search": "../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "\u30b3\u30d4\u30fc\u3057\u307e\u3057\u305f", "clipboard.copy": "\u30af\u30ea\u30c3\u30d7\u30dc\u30fc\u30c9\u3078\u30b3\u30d4\u30fc", "search.result.more.one": "\u3053\u306e\u30da\u30fc\u30b8\u5185\u306b\u3082\u30461\u4ef6\u898b\u3064\u304b\u308a\u307e\u3057\u305f", "search.result.more.other": "\u3053\u306e\u30da\u30fc\u30b8\u5185\u306b\u3042\u3068#\u4ef6\u898b\u3064\u304b\u308a\u307e\u3057\u305f", "search.result.none": "\u4f55\u3082\u898b\u3064\u304b\u308a\u307e\u305b\u3093\u3067\u3057\u305f", "search.result.one": "1\u4ef6\u898b\u3064\u304b\u308a\u307e\u3057\u305f", "search.result.other": "#\u4ef6\u898b\u3064\u304b\u308a\u307e\u3057\u305f", "search.result.placeholder": "\u691c\u7d22\u30ad\u30fc\u30ef\u30fc\u30c9\u3092\u5165\u529b\u3057\u3066\u304f\u3060\u3055\u3044", "search.result.term.missing": "\u691c\u7d22\u306b\u542b\u307e\u308c\u306a\u3044", "select.version": "\u30d0\u30fc\u30b8\u30e7\u30f3\u5207\u308a\u66ff\u3048"}, "version": null}</script>
+    
+    
+      <script src="../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+    
+  </body>
+</html>
